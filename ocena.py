@@ -2,7 +2,6 @@ from silnik import generuj
 
 wybor = [0, 0, 0, 0]
 wynik = ["X", "X", "X", "X"]
-proba = 0
 
 def guess():
     for i in range(len(wybor)):
@@ -33,14 +32,23 @@ def ocen(tablica):
 
         
 #print("Tablica: ", tablica)
-tablica = generuj() 
-while True:
-    guess()
-    proba = proba + 1
-    ocen(tablica)
-    print("Twój wybór:", wybor)
-    print(wynik)
-    if "X" not in wynik:
-        print("Gratulacje! Liczba prób:", proba)
-        break               
+
+def gra(aktualizuj, limit=5):
+    tablica = generuj() 
+    proba = 0
+    historia = []
+
+    while proba < limit:
+        guess()
+        proba = proba + 1
+
+        ocen(tablica)
+
+        historia.append((wybor.copy(), wynik.copy()))
+        aktualizuj(wybor.copy(), wynik.copy(), historia.copy(), proba)
+
+        if "X" not in wynik and "?" not in wynik:
+            return True, proba, tablica
+
+    return False, proba, tablica
 
